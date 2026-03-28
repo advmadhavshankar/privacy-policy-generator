@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy Generator — India</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf7f4;
+      --surface: #ffffff;
+      --surface2: #f5f0eb;
+      --border: #e8ddd4;
+      --accent: #c0392b;
+      --accent-dark: #96281b;
+      --accent-light: #e8604c;
+      --accent-pale: #fdf0ee;
+      --accent-pale2: #fce8e5;
+      --text: #1a1008;
+      --text-secondary: #5c4a3a;
+      --muted: #9b8577;
+      --success: #2d7a5a;
+      --success-bg: #edf7f2;
+      --error: #c0392b;
+      --error-bg: #fdf0ee;
+      --header-bg: #1a0a05;
+      --radius: 12px;
+    }
+
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+    /* HEADER */
+    header { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0 40px; height: 64px; display: flex; align-items: center; gap: 14px; background: var(--header-bg); position: sticky; top: 0; z-index: 100; }
+    header .logo { width: 34px; height: 34px; background: linear-gradient(135deg, var(--accent-light), var(--accent)); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(192,57,43,0.4); }
+    header h1 { font-size: 16px; font-weight: 600; color: #fff; }
+    header p { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+    .badge { margin-left: auto; background: rgba(232,96,76,0.15); color: var(--accent-light); border: 1px solid rgba(232,96,76,0.25); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* QUICK START */
+    .quick-start { max-width: 1120px; margin: 0 auto; padding: 28px 24px 0; }
+    .quick-start h3 { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; }
+    .quick-start h3 span { color: var(--accent); }
+    .preset-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 800px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+    .preset-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all 0.15s; display: flex; flex-direction: column; gap: 6px; }
+    .preset-card:hover { border-color: var(--accent); background: var(--accent-pale); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(192,57,43,0.12); }
+    .preset-card.active { border-color: var(--accent); background: var(--accent-pale2); }
+    .preset-card .pc-icon { font-size: 22px; }
+    .preset-card .pc-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .preset-card .pc-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* MAIN GRID */
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 24px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+
+    /* PANEL */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 4px rgba(26,10,5,0.06), 0 4px 16px rgba(26,10,5,0.04); }
+    .panel-header { padding: 14px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: var(--surface2); }
+    .panel-header h2 { font-size: 14px; font-weight: 600; color: var(--text); }
+    .panel-header .icon { font-size: 15px; }
+    .panel-body { padding: 24px; }
+
+    /* PROGRESS */
+    .progress-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .progress-bar { width: 80px; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; width: 0%; }
+    .progress-text { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    /* FIELDS */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    label span.req { color: var(--accent); margin-left: 2px; }
+    input[type="text"], input[type="email"], input[type="url"], select, textarea { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; font-family: inherit; padding: 9px 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
+    input::placeholder, textarea::placeholder { color: #c4b5aa; }
+    textarea { resize: vertical; min-height: 80px; }
+    select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239b8577' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+    /* CHECKBOXES */
+    .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .checkbox-item { display: flex; align-items: center; gap: 8px; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 11px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .checkbox-item:hover { border-color: var(--accent-light); background: var(--accent-pale); }
+    .checkbox-item:has(input:checked) { border-color: var(--accent); background: var(--accent-pale2); }
+    .checkbox-item input { accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .checkbox-item span { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+
+    /* API ROW */
+    .api-row { display: flex; align-items: center; gap: 8px; }
+    .api-row input { flex: 1; }
+    .toggle-key { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; padding: 9px 13px; font-size: 13px; font-family: inherit; white-space: nowrap; transition: border-color 0.15s, color 0.15s; }
+    .toggle-key:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* BUTTONS */
+    .btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 60%, var(--accent-dark) 100%); color: #fff; border: none; border-radius: 9px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; box-shadow: 0 2px 8px rgba(192,57,43,0.35), 0 1px 2px rgba(192,57,43,0.2); }
+    .btn:hover { box-shadow: 0 4px 14px rgba(192,57,43,0.45); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.99) translateY(0); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .btn-row .btn { margin-top: 0; font-size: 13px; padding: 12px 10px; }
+    .btn-template { background: var(--surface2); color: var(--accent-dark); border: 1.5px solid var(--border); box-shadow: none; }
+    .btn-template:hover { background: var(--accent-pale2); border-color: var(--accent); box-shadow: none; transform: translateY(-1px); }
+
+    /* OUTPUT PANEL */
+    .output-panel { display: flex; flex-direction: column; position: sticky; top: 84px; max-height: calc(100vh - 100px); }
+    .output-panel .panel-body { flex: 1; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+    .output-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--muted); text-align: center; min-height: 420px; border: 2px dashed var(--border); border-radius: 10px; padding: 36px 28px; background: var(--surface2); }
+    .output-placeholder .big-icon { font-size: 44px; opacity: 0.55; }
+    .output-placeholder p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .output-placeholder p strong { color: var(--accent); }
+    .output-placeholder .steps { text-align: left; margin-top: 8px; }
+    .output-placeholder .steps li { font-size: 13px; color: var(--text-secondary); margin: 6px 0; padding-left: 4px; }
+    .output-placeholder .steps li strong { color: var(--accent); font-weight: 600; }
+    .output-content { display: none; flex-direction: column; gap: 14px; flex: 1; overflow: hidden; }
+    .output-content.visible { display: flex; }
+    .output-toolbar { display: flex; gap: 7px; flex-wrap: wrap; flex-shrink: 0; }
+    .btn-sm { padding: 7px 13px; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 7px; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: border-color 0.15s, color 0.15s, background 0.15s; }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-pale); }
+    .policy-text { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 28px; font-size: 13.5px; line-height: 1.85; overflow-y: auto; white-space: pre-wrap; word-break: break-word; color: var(--text); flex: 1; min-height: 0; }
+
+    /* STREAMING CURSOR */
+    .cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: text-bottom; animation: blink 0.8s step-end infinite; margin-left: 2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* STATUS */
+    .status-bar { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; font-weight: 500; flex-shrink: 0; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    .dot.generating { background: var(--accent); animation: pulse 1s infinite; }
+    .dot.done { background: var(--success); }
+    .dot.error { background: var(--error); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* MISC */
+    .error-msg { background: var(--error-bg); border: 1.5px solid rgba(192,57,43,0.25); color: var(--accent-dark); border-radius: 8px; padding: 11px 15px; font-size: 13px; font-weight: 500; display: none; }
+    .error-msg.visible { display: block; }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .section-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px; }
+    .copied-toast { position: fixed; bottom: 28px; right: 28px; background: var(--success); color: #fff; padding: 10px 20px; border-radius: 9px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; box-shadow: 0 4px 16px rgba(45,122,90,0.35); z-index: 200; }
+    .copied-toast.show { opacity: 1; transform: translateY(0); }
+    .filled-tag { display: inline-block; background: var(--success-bg); color: var(--success); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚖️</div>
+  <div>
+    <h1>Privacy Policy Generator</h1>
+    <p>Compliant with DPDPA 2023 · IT Act 2000 · SPDI Rules 2011</p>
+  </div>
+  <div class="badge">India</div>
+</header>
+
+<!-- QUICK START PRESETS -->
+<div class="quick-start">
+  <h3><span>Quick Start</span> — pick your industry to auto-fill the form</h3>
+  <div class="preset-grid">
+    <div class="preset-card" onclick="applyPreset('saas')">
+      <span class="pc-icon">💻</span>
+      <span class="pc-name">SaaS / Software</span>
+      <span class="pc-desc">B2B or B2C software products, APIs, cloud tools</span>
+    </div>
+    <div class="preset-card" onclick="applyPreset('ecommerce')">
+      <span class="pc-icon">🛒</span>
+      <span class="pc-name">E-Commerce</span>
+      <span class="pc-desc">Online stores, D2C brands, marketplaces</span>
+    </div>
+    <div class="preset-card" onclick="applyPreset('fintech')">
+      <span class="pc-icon">💰</span>
+      <span class="pc-name">Fintech / Payments</span>
+      <span class="pc-desc">UPI, lending, insurance, neobanking</span>
+    </div>
+    <div class="preset-card" onclick="applyPreset('healthtech')">
+      <span class="pc-icon">🏥</span>
+      <span class="pc-name">Healthtech</span>
+      <span class="pc-desc">Telemedicine, health records, fitness apps</span>
+    </div>
+    <div class="preset-card" onclick="applyPreset('edtech')">
+      <span class="pc-icon">📚</span>
+      <span class="pc-name">Edtech</span>
+      <span class="pc-desc">Online courses, tutoring, skill platforms</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- LEFT: Form -->
+  <div class="panel">
+    <div class="panel-header">
+      <span class="icon">🏢</span>
+      <h2>Startup Details</h2>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+    </div>
+    <div class="panel-body">
+
+      <div class="section-label">Company Information</div>
+
+      <div class="field">
+        <label>Company Name <span class="req">*</span></label>
+        <input type="text" id="companyName" placeholder="e.g. Acme Technologies Pvt. Ltd." oninput="updateProgress()" />
+      </div>
+
+      <div class="field">
+        <label>Website URL</label>
+        <input type="url" id="websiteUrl" placeholder="https://www.yourcompany.in" />
+      </div>
+
+      <div class="field">
+        <label>Contact Email <span class="req">*</span></label>
+        <input type="email" id="contactEmail" placeholder="privacy@yourcompany.in" oninput="updateProgress()" />
+      </div>
+
+      <div class="field">
+        <label>Registered Address</label>
+        <input type="text" id="address" placeholder="e.g. 12, MG Road, Bengaluru, Karnataka 560001" />
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Business Type</div>
+
+      <div class="field">
+        <label>Industry / Type of Business <span class="req">*</span></label>
+        <select id="industry" onchange="updateProgress()">
+          <option value="">Select industry...</option>
+          <option>SaaS / Software Product</option>
+          <option>E-Commerce / Marketplace</option>
+          <option>Fintech / Payments</option>
+          <option>Healthtech / Telemedicine</option>
+          <option>Edtech</option>
+          <option>Food / Delivery Platform</option>
+          <option>Travel / Hospitality</option>
+          <option>Social Media / Community</option>
+          <option>HR / Recruitment Tech</option>
+          <option>Logistics / Supply Chain</option>
+          <option>Gaming</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Platform Type</label>
+        <select id="platform">
+          <option value="">Select...</option>
+          <option>Web Application</option>
+          <option>Mobile App (iOS &amp; Android)</option>
+          <option>Both Web and Mobile</option>
+          <option>API / B2B Service</option>
+          <option>Browser Extension</option>
+        </select>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Data Collected</div>
+
+      <div class="field">
+        <label>Types of Personal Data Collected <span class="req">*</span></label>
+        <div class="checkbox-group" id="dataGroup">
+          <label class="checkbox-item"><input type="checkbox" value="Name and contact details" onchange="updateProgress()" /> <span>Name &amp; Contact</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Email address" onchange="updateProgress()" /> <span>Email Address</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Phone number" onchange="updateProgress()" /> <span>Phone Number</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Date of birth / Age" onchange="updateProgress()" /> <span>Date of Birth</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Government ID (Aadhaar, PAN, Passport)" onchange="updateProgress()" /> <span>Gov. ID (Aadhaar/PAN)</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Financial information (bank account, UPI, card details)" onchange="updateProgress()" /> <span>Financial Info</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Health and medical records" onchange="updateProgress()" /> <span>Health Data</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Location data (GPS)" onchange="updateProgress()" /> <span>Location / GPS</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Device and usage data" onchange="updateProgress()" /> <span>Device &amp; Usage</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Cookies and tracking data" onchange="updateProgress()" /> <span>Cookies &amp; Tracking</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="User-generated content (photos, videos, messages)" onchange="updateProgress()" /> <span>User Content</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Biometric data" onchange="updateProgress()" /> <span>Biometric Data</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Third-Party Services Used</label>
+        <div class="checkbox-group" id="thirdPartyGroup">
+          <label class="checkbox-item"><input type="checkbox" value="Google Analytics" /> <span>Google Analytics</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Payment gateways (Razorpay, Stripe, PayU)" /> <span>Payment Gateway</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Firebase / Crashlytics" /> <span>Firebase</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="AWS / Google Cloud / Azure" /> <span>Cloud Provider</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Social login (Google, Facebook, Apple)" /> <span>Social Login</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="SMS / OTP services (MSG91, Twilio)" /> <span>SMS / OTP</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Email marketing (Mailchimp, Sendgrid)" /> <span>Email Marketing</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="Customer support (Freshdesk, Intercom)" /> <span>Support Tools</span></label>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Additional Details</div>
+
+      <div class="field">
+        <label>Data Retention Period</label>
+        <select id="retention">
+          <option value="">Select...</option>
+          <option>As long as the account is active</option>
+          <option>1 year after account deletion</option>
+          <option>3 years after account deletion</option>
+          <option>5 years (for regulatory compliance)</option>
+          <option>As required by applicable law</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Are users under 18 allowed?</label>
+        <select id="minors">
+          <option value="no">No — 18+ only</option>
+          <option value="yes_parental">Yes — with parental consent</option>
+          <option value="yes_13">Yes — 13+ allowed</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Cross-border Data Transfer</label>
+        <select id="crossBorder">
+          <option value="no">No — data stored in India only</option>
+          <option value="yes">Yes — data may be transferred outside India</option>
+          <option value="some">Some data processed outside India</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Grievance Officer Name (optional)</label>
+        <input type="text" id="grievanceName" placeholder="e.g. Rahul Sharma" />
+        <p class="hint">Required under IT Act 2000 rules for companies with Indian users.</p>
+      </div>
+
+      <div class="field">
+        <label>Additional Context (optional)</label>
+        <textarea id="extraContext" placeholder="Any special features, unique data practices, or specific compliance requirements..."></textarea>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">AI Enhancement <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</span></div>
+
+      <div class="field">
+        <label>Anthropic API Key</label>
+        <div class="api-row">
+          <input type="password" id="apiKey" placeholder="sk-ant-..." />
+          <button class="toggle-key" onclick="toggleKey()">Show</button>
+        </div>
+        <p class="hint">Provide a key for an AI-enhanced policy via Claude. Without it, the template generator works great.</p>
+      </div>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-template" onclick="generateTemplate()">
+          <span>📄</span>
+          <span>Generate (Template)</span>
+        </button>
+        <button class="btn" id="generateBtn" onclick="generatePolicy()">
+          <span>✨</span>
+          <span>Generate with AI</span>
+        </button>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:10px">Template works offline, no API key needed</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: Output -->
+  <div class="panel output-panel">
+    <div class="panel-header">
+      <span class="icon">📄</span>
+      <h2>Generated Policy</h2>
+    </div>
+    <div class="panel-body">
+      <div id="outputPlaceholder" class="output-placeholder">
+        <div class="big-icon">🔒</div>
+        <p><strong>3 steps to your privacy policy</strong></p>
+        <ol class="steps">
+          <li>Pick an <strong>industry preset</strong> above, or fill in manually</li>
+          <li>Review and adjust the pre-filled details</li>
+          <li>Click <strong>Generate</strong> — done in seconds</li>
+        </ol>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">DPDPA 2023 · IT Act 2000 · SPDI Rules 2011</p>
+      </div>
+
+      <div id="outputContent" class="output-content">
+        <div class="output-toolbar">
+          <button class="btn-sm" onclick="copyPolicy()">📋 Copy</button>
+          <button class="btn-sm" onclick="downloadTxt()">⬇ .txt</button>
+          <button class="btn-sm" onclick="downloadHtml()">🌐 .html</button>
+          <button class="btn-sm" onclick="resetOutput()">↩ New</button>
+        </div>
+        <div class="status-bar">
+          <div class="dot" id="statusDot"></div>
+          <span id="statusText">Ready</span>
+        </div>
+        <div class="policy-text" id="policyText"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer style="text-align:center;padding:20px 24px 32px;font-size:12px;color:var(--muted);line-height:1.7;max-width:1120px;margin:0 auto;">
+  <span style="color:var(--text-secondary);font-weight:600;">&copy; Madhav Shankar 2026</span><br/>
+  For research and academic purposes only — not for legal compliance. Test version.
+  <details style="margin-top:14px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:0;">
+    <summary style="cursor:pointer;padding:12px 16px;font-weight:600;font-size:12px;color:var(--accent);list-style:none;display:flex;align-items:center;gap:6px;">
+      <span>📥</span> How to download &amp; run this yourself
+    </summary>
+    <div style="padding:4px 16px 16px;font-size:12px;color:var(--text-secondary);line-height:1.7;">
+      <ol style="padding-left:18px;margin:0;">
+        <li style="margin:6px 0;"><strong>Download</strong> — Save this page: right-click → <em>Save As</em> → choose <code style="background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:11px;">index.html</code></li>
+        <li style="margin:6px 0;"><strong>Open</strong> — Double-click the saved <code style="background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:11px;">index.html</code> file. It opens in any browser — no server needed.</li>
+        <li style="margin:6px 0;"><strong>Use</strong> — Pick an industry preset, fill in your company name &amp; email, and click <em>Generate (Template)</em>. Works 100% offline.</li>
+        <li style="margin:6px 0;"><strong>AI mode</strong> (optional) — Paste your <a href="https://console.anthropic.com/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Anthropic API key</a> and click <em>Generate with AI</em> for a richer, customised policy.</li>
+      </ol>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:11px;">No install, no dependencies, no data leaves your browser (unless you use AI mode). Works on Chrome, Safari, Firefox, Edge.</p>
+    </div>
+  </details>
+</footer>
+
+<div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
+
+<script>
+  let generatedPolicy = '';
+
+  // ── PRESETS ──
+  const PRESETS = {
+    saas: {
+      industry: 'SaaS / Software Product',
+      platform: 'Both Web and Mobile',
+      retention: 'As long as the account is active',
+      minors: 'no',
+      crossBorder: 'some',
+      dataTypes: ['Name and contact details', 'Email address', 'Device and usage data', 'Cookies and tracking data'],
+      thirdParty: ['Google Analytics', 'AWS / Google Cloud / Azure', 'Social login (Google, Facebook, Apple)', 'Customer support (Freshdesk, Intercom)'],
+    },
+    ecommerce: {
+      industry: 'E-Commerce / Marketplace',
+      platform: 'Both Web and Mobile',
+      retention: '3 years after account deletion',
+      minors: 'no',
+      crossBorder: 'some',
+      dataTypes: ['Name and contact details', 'Email address', 'Phone number', 'Financial information (bank account, UPI, card details)', 'Location data (GPS)', 'Device and usage data', 'Cookies and tracking data'],
+      thirdParty: ['Google Analytics', 'Payment gateways (Razorpay, Stripe, PayU)', 'SMS / OTP services (MSG91, Twilio)', 'AWS / Google Cloud / Azure', 'Email marketing (Mailchimp, Sendgrid)'],
+    },
+    fintech: {
+      industry: 'Fintech / Payments',
+      platform: 'Both Web and Mobile',
+      retention: '5 years (for regulatory compliance)',
+      minors: 'no',
+      crossBorder: 'no',
+      dataTypes: ['Name and contact details', 'Email address', 'Phone number', 'Government ID (Aadhaar, PAN, Passport)', 'Financial information (bank account, UPI, card details)', 'Device and usage data', 'Cookies and tracking data'],
+      thirdParty: ['Payment gateways (Razorpay, Stripe, PayU)', 'AWS / Google Cloud / Azure', 'SMS / OTP services (MSG91, Twilio)', 'Firebase / Crashlytics'],
+    },
+    healthtech: {
+      industry: 'Healthtech / Telemedicine',
+      platform: 'Both Web and Mobile',
+      retention: '5 years (for regulatory compliance)',
+      minors: 'yes_parental',
+      crossBorder: 'no',
+      dataTypes: ['Name and contact details', 'Email address', 'Phone number', 'Date of birth / Age', 'Health and medical records', 'Location data (GPS)', 'Device and usage data', 'Cookies and tracking data'],
+      thirdParty: ['AWS / Google Cloud / Azure', 'SMS / OTP services (MSG91, Twilio)', 'Firebase / Crashlytics'],
+    },
+    edtech: {
+      industry: 'Edtech',
+      platform: 'Both Web and Mobile',
+      retention: '1 year after account deletion',
+      minors: 'yes_parental',
+      crossBorder: 'some',
+      dataTypes: ['Name and contact details', 'Email address', 'Phone number', 'Date of birth / Age', 'Device and usage data', 'Cookies and tracking data', 'User-generated content (photos, videos, messages)'],
+      thirdParty: ['Google Analytics', 'AWS / Google Cloud / Azure', 'Social login (Google, Facebook, Apple)', 'Firebase / Crashlytics', 'Email marketing (Mailchimp, Sendgrid)'],
+    },
+  };
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    if (!p) return;
+
+    // Highlight active card
+    document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    document.getElementById('industry').value = p.industry;
+    document.getElementById('platform').value = p.platform;
+    document.getElementById('retention').value = p.retention;
+    document.getElementById('minors').value = p.minors;
+    document.getElementById('crossBorder').value = p.crossBorder;
+
+    // Data type checkboxes
+    document.querySelectorAll('#dataGroup input[type=checkbox]').forEach(cb => {
+      cb.checked = p.dataTypes.includes(cb.value);
+    });
+
+    // Third-party checkboxes
+    document.querySelectorAll('#thirdPartyGroup input[type=checkbox]').forEach(cb => {
+      cb.checked = p.thirdParty.includes(cb.value);
+    });
+
+    updateProgress();
+
+    // Smooth scroll to company name if empty
+    if (!document.getElementById('companyName').value.trim()) {
+      document.getElementById('companyName').focus();
+      document.getElementById('companyName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // ── PROGRESS ──
+  function updateProgress() {
+    let filled = 0, total = 4;
+    if (document.getElementById('companyName').value.trim()) filled++;
+    if (document.getElementById('contactEmail').value.trim()) filled++;
+    if (document.getElementById('industry').value) filled++;
+    if (document.querySelectorAll('#dataGroup input:checked').length > 0) filled++;
+    const pct = Math.round((filled / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '%';
+  }
+
+  // ── UTILITIES ──
+  function toggleKey() {
+    const input = document.getElementById('apiKey');
+    const btn = event.target;
+    input.type = input.type === 'password' ? 'text' : 'password';
+    btn.textContent = input.type === 'password' ? 'Show' : 'Hide';
+  }
+
+  function getCheckedValues(container) {
+    return Array.from(container.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
+  }
+
+  function setStatus(state, text) {
+    document.getElementById('statusDot').className = 'dot ' + state;
+    document.getElementById('statusText').textContent = text;
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+
+  function hideError() {
+    document.getElementById('errorMsg').classList.remove('visible');
+  }
+
+  function collectFormData() {
+    const companyName = document.getElementById('companyName').value.trim();
+    const contactEmail = document.getElementById('contactEmail').value.trim();
+    const industry = document.getElementById('industry').value;
+    if (!companyName) { showError('Please enter your company name.'); return null; }
+    if (!contactEmail) { showError('Please enter a contact email.'); return null; }
+    if (!industry) { showError('Please select your industry.'); return null; }
+    const dataTypes = getCheckedValues(document.getElementById('dataGroup'));
+    if (dataTypes.length === 0) { showError('Please select at least one type of data collected.'); return null; }
+    return {
+      companyName, contactEmail, industry,
+      websiteUrl: document.getElementById('websiteUrl').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      platform: document.getElementById('platform').value,
+      dataTypes,
+      thirdParty: getCheckedValues(document.getElementById('thirdPartyGroup')),
+      retention: document.getElementById('retention').value || 'as long as the account is active',
+      minors: document.getElementById('minors').value,
+      crossBorder: document.getElementById('crossBorder').value,
+      grievanceName: document.getElementById('grievanceName').value.trim(),
+      extraContext: document.getElementById('extraContext').value.trim(),
+    };
+  }
+
+  function showOutput() {
+    document.getElementById('outputPlaceholder').style.display = 'none';
+    document.getElementById('outputContent').classList.add('visible');
+  }
+
+  function resetOutput() {
+    document.getElementById('outputPlaceholder').style.display = '';
+    document.getElementById('outputContent').classList.remove('visible');
+    document.getElementById('policyText').textContent = '';
+    generatedPolicy = '';
+  }
+
+  // ── TEMPLATE GENERATOR ──
+  function generateTemplate() {
+    hideError();
+    const d = collectFormData();
+    if (!d) return;
+
+    const effectiveDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    const hasSPDI = d.dataTypes.some(t => /Financial|Health|Biometric|Aadhaar/.test(t));
+    const hasCookies = d.dataTypes.some(t => t.includes('Cookies'));
+    const crossBorderText = d.crossBorder === 'no'
+      ? 'All personal data is stored and processed within India.'
+      : d.crossBorder === 'yes'
+      ? 'Your personal data may be transferred to, stored, or processed in countries outside India. We ensure appropriate safeguards are in place in compliance with applicable Indian law and the DPDPA 2023.'
+      : 'Certain data processing activities may involve servers or service providers located outside India. Appropriate contractual and technical safeguards are in place.';
+    const minorsText = d.minors === 'no'
+      ? 'Our services are intended for individuals aged 18 years and above. We do not knowingly collect personal data from persons under 18. If we become aware that a minor has provided personal data without appropriate consent, we will promptly delete such data.'
+      : d.minors === 'yes_parental'
+      ? 'We permit use of our services by minors only with verifiable consent from a parent or lawful guardian. The parent or guardian assumes full responsibility for the minor\'s use of our services and the personal data provided.'
+      : 'We permit users aged 13 and above to use our services. For users under 18, parental awareness is recommended. We do not knowingly collect data from children under 13.';
+
+    let s = 0;
+    const policy = `PRIVACY POLICY
+${d.companyName}
+Effective Date: ${effectiveDate}
+
+This Privacy Policy describes how ${d.companyName}${d.websiteUrl ? ' ("' + d.websiteUrl + '")' : ''} ("we", "us", or "our") collects, uses, shares, and protects personal data in accordance with the Digital Personal Data Protection Act, 2023 ("DPDPA"), the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 ("SPDI Rules"), and other applicable Indian laws.
+
+By accessing or using our ${d.platform || 'platform'}, you ("Data Principal") consent to the practices described in this Policy.
+
+---
+
+${++s}. INFORMATION WE COLLECT
+
+We collect the following categories of personal data:
+${d.dataTypes.map(t => '• ' + t).join('\n')}
+
+We collect this information when you:
+• Register for an account or use our services
+• Contact us for support or enquiries
+• Interact with our ${d.platform || 'platform'} features
+• Respond to surveys or promotional communications
+${d.thirdParty.length ? '\nWe also receive data through third-party integrations including: ' + d.thirdParty.join(', ') + '.' : ''}
+
+---
+
+${++s}. HOW WE USE YOUR INFORMATION
+
+We use your personal data for the following purposes, each backed by a lawful basis under the DPDPA 2023:
+
+• Providing, operating, and improving our services (Contractual necessity / Consent)
+• Verifying your identity and preventing fraud (Legitimate interest / Legal obligation)
+• Processing transactions and sending related notices (Contractual necessity)
+• Communicating with you about updates, offers, and support (Consent)
+• Complying with legal, regulatory, and judicial obligations (Legal obligation)
+• Analysing usage to improve user experience (Legitimate interest)
+${hasSPDI ? '• Processing sensitive personal data (financial, health, or biometric) only with your explicit written consent as required under the SPDI Rules 2011' : ''}
+
+---
+
+${++s}. SHARING OF INFORMATION
+
+We do not sell your personal data. We may share it with:
+
+a) Service Providers: Third-party vendors who assist us in operating our services${d.thirdParty.length ? ', including ' + d.thirdParty.join(', ') : ''}. These processors are bound by data processing agreements.
+
+b) Legal Authorities: Government agencies, courts, or law enforcement when required by law, court order, or to protect our legal rights.
+
+c) Business Transfers: In the event of a merger, acquisition, or sale of assets, your data may be transferred to the acquiring entity, subject to this Policy.
+
+d) Consent-Based Sharing: Any other sharing will only occur with your explicit prior consent.
+
+---
+
+${++s}. DATA RETENTION
+
+We retain your personal data ${d.retention}. After this period, data is securely deleted or anonymised unless retention is required by applicable law (e.g., tax records, regulatory filings).
+${hasSPDI ? '\nSensitive personal data is retained only as long as necessary for the stated purpose and deleted immediately thereafter, unless required by law.' : ''}
+
+---
+
+${++s}. YOUR RIGHTS AS A DATA PRINCIPAL
+
+Under the DPDPA 2023, you have the following rights:
+
+a) Right to Access: Request a summary of your personal data and processing activities.
+
+b) Right to Correction and Erasure: Request correction of inaccurate data or erasure of data no longer necessary.
+
+c) Right to Grievance Redressal: File a complaint with our Grievance Officer. If unresolved, escalate to the Data Protection Board of India.
+
+d) Right to Nominate: Nominate another individual to exercise your rights in the event of your death or incapacity.
+
+e) Right to Withdraw Consent: Withdraw consent at any time. This will not affect prior processing but may impact your ability to use certain features.
+
+To exercise any of these rights, contact us at: ${d.contactEmail}
+
+---
+
+${++s}. DATA SECURITY
+
+We implement industry-standard technical and organisational security measures including:
+
+• Encryption of data in transit (TLS/SSL) and at rest
+• Access controls and role-based permissions
+• Regular security assessments and vulnerability testing
+• Incident response and data breach notification procedures
+${hasSPDI ? '\nAs required under the SPDI Rules 2011, we maintain reasonable security practices for sensitive personal data and will notify you and appropriate authorities in the event of a breach.' : ''}
+
+In the event of a data breach, we will notify affected Data Principals and relevant authorities as required by law.
+${hasCookies ? `
+---
+
+${++s}. COOKIES AND TRACKING TECHNOLOGIES
+
+We use cookies and similar tracking technologies to:
+• Maintain your session and preferences
+• Analyse traffic and usage patterns
+• Deliver relevant content and features
+
+You may control cookie settings through your browser. Disabling certain cookies may affect functionality. We do not use cookies for targeted advertising without your explicit consent.` : ''}
+
+---
+
+${++s}. CROSS-BORDER DATA TRANSFERS
+
+${crossBorderText}
+
+---
+
+${++s}. CHILDREN'S PRIVACY
+
+${minorsText}
+
+---
+
+${++s}. CHANGES TO THIS POLICY
+
+We may update this Privacy Policy from time to time. When we make material changes, we will:
+• Update the "Effective Date" at the top of this Policy
+• Notify you via email or a prominent notice on our platform
+• Obtain fresh consent where required under the DPDPA 2023
+
+Continued use of our services after changes take effect constitutes acceptance of the revised Policy.
+
+---
+
+${++s}. GRIEVANCE REDRESSAL
+
+In accordance with the Information Technology (Intermediaries Guidelines and Digital Media Ethics Code) Rules, 2021, and the DPDPA 2023, we have appointed a Grievance Officer:
+
+Name: ${d.grievanceName || '[To be appointed]'}
+Email: ${d.contactEmail}
+${d.address ? 'Address: ' + d.address : ''}
+
+We will acknowledge your complaint within 24 hours and resolve it within 30 days.
+
+If unresolved, you may escalate to:
+• The Data Protection Board of India (under DPDPA 2023)
+• The Indian Computer Emergency Response Team (CERT-In) at www.cert-in.org.in
+
+---
+
+${++s}. CONTACT US
+
+If you have questions about this Privacy Policy, please contact:
+
+${d.companyName}
+Email: ${d.contactEmail}
+${d.address ? 'Address: ' + d.address : ''}
+${d.websiteUrl ? 'Website: ' + d.websiteUrl : ''}
+
+This Privacy Policy was last updated on ${effectiveDate}.`;
+
+    generatedPolicy = policy;
+    showOutput();
+    document.getElementById('policyText').textContent = policy;
+    setStatus('done', `Done — ${policy.split(/\s+/).length.toLocaleString()} words · Template mode`);
+  }
+
+  // ── AI GENERATOR ──
+  function buildPrompt(data) {
+    return `You are a legal expert specializing in Indian data privacy law. Draft a comprehensive, professional Privacy Policy for an Indian startup based on the details below.
+
+The policy MUST comply with:
+- Digital Personal Data Protection Act, 2023 (DPDPA)
+- Information Technology Act, 2000 (IT Act)
+- Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 (SPDI Rules)
+- Consumer Protection Act, 2019 (where applicable)
+
+STARTUP DETAILS:
+- Company Name: ${data.companyName}
+- Website: ${data.websiteUrl || 'Not provided'}
+- Contact Email: ${data.contactEmail}
+- Registered Address: ${data.address || 'Not provided'}
+- Industry: ${data.industry}
+- Platform: ${data.platform || 'Not specified'}
+- Grievance Officer: ${data.grievanceName || 'To be appointed'}
+
+DATA PRACTICES:
+- Personal data collected: ${data.dataTypes.join(', ')}
+- Third-party services: ${data.thirdParty.length ? data.thirdParty.join(', ') : 'None specified'}
+- Data retention: ${data.retention}
+- Users under 18: ${data.minors === 'no' ? 'Not permitted (18+ only)' : data.minors === 'yes_parental' ? 'Permitted with parental/guardian consent' : 'Users 13+ permitted'}
+- Cross-border transfer: ${data.crossBorder === 'no' ? 'No, data stored in India' : data.crossBorder === 'yes' ? 'Yes, with safeguards' : 'Some processing outside India'}
+${data.extraContext ? `- Additional context: ${data.extraContext}` : ''}
+
+REQUIREMENTS:
+1. Write in clear, plain English that is legally sound
+2. Include all mandatory sections with numbered headings
+3. Include DPDPA 2023 provisions: consent framework, data principal rights, Data Fiduciary obligations
+4. Mention right to withdraw consent
+5. Include Grievance Redressal Officer section per IT Act Rules
+6. If financial/health data is collected, include enhanced SPDI Rules protections
+7. Effective date: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+8. Professional but accessible tone
+
+Generate the complete Privacy Policy now:`;
+  }
+
+  async function generatePolicy() {
+    hideError();
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey || !apiKey.startsWith('sk-')) return showError('API key required for AI mode. Use "Generate (Template)" instead, or provide a valid key starting with sk-.');
+
+    const d = collectFormData();
+    if (!d) return;
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+    btn.querySelector('span:last-child').textContent = 'Generating...';
+
+    showOutput();
+    const policyEl = document.getElementById('policyText');
+    policyEl.textContent = '';
+    generatedPolicy = '';
+    setStatus('generating', 'Generating with Claude Opus 4.6...');
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        },
+        body: JSON.stringify({
+          model: 'claude-opus-4-6',
+          max_tokens: 8192,
+          stream: true,
+          messages: [{ role: 'user', content: buildPrompt(d) }],
+        }),
+      });
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error?.message || `API error ${response.status}`);
+      }
+
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      policyEl.appendChild(cursor);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const raw = line.slice(6).trim();
+          if (raw === '[DONE]') continue;
+          try {
+            const evt = JSON.parse(raw);
+            if (evt.type === 'content_block_delta' && evt.delta?.type === 'text_delta') {
+              generatedPolicy += evt.delta.text;
+              cursor.before(document.createTextNode(evt.delta.text));
+              policyEl.scrollTop = policyEl.scrollHeight;
+            }
+          } catch {}
+        }
+      }
+
+      cursor.remove();
+      setStatus('done', `Done — ${generatedPolicy.split(/\s+/).length.toLocaleString()} words · AI mode`);
+    } catch (err) {
+      setStatus('error', 'Error');
+      showError('Error: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('span:last-child').textContent = 'Generate with AI';
+    }
+  }
+
+  // ── COPY / DOWNLOAD ──
+  function copyPolicy() {
+    if (!generatedPolicy) return;
+    navigator.clipboard.writeText(generatedPolicy).then(() => {
+      const toast = document.getElementById('copiedToast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  }
+
+  function downloadTxt() {
+    if (!generatedPolicy) return;
+    const name = document.getElementById('companyName').value.trim() || 'startup';
+    const blob = new Blob([generatedPolicy], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name.replace(/\s+/g, '_')}_Privacy_Policy.txt`;
+    a.click();
+  }
+
+  function downloadHtml() {
+    if (!generatedPolicy) return;
+    const name = document.getElementById('companyName').value.trim() || 'startup';
+    const lines = generatedPolicy.split('\n');
+    let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${name} — Privacy Policy</title>
+<style>body{font-family:-apple-system,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.8;color:#1a1a2e}
+h1,h2,h3{color:#1a1a2e;margin-top:28px}p{margin:12px 0}</style></head><body>\n`;
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t) { html += '<br/>\n'; continue; }
+      if (t.startsWith('# ')) html += `<h1>${t.slice(2)}</h1>\n`;
+      else if (t.startsWith('## ')) html += `<h2>${t.slice(3)}</h2>\n`;
+      else if (t.startsWith('### ')) html += `<h3>${t.slice(4)}</h3>\n`;
+      else html += `<p>${t}</p>\n`;
+    }
+    html += '</body></html>';
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name.replace(/\s+/g, '_')}_Privacy_Policy.html`;
+    a.click();
+  }
+</script>
+</body>
+</html>
